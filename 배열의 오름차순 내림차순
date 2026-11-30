@@ -1,0 +1,84 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define SIZE 10
+
+void CalcSortArray(double* arr, int size, int option);
+void PrintArray(const double* arr, int size);
+
+int main(void) {
+    double arr[SIZE] = { 0.0 };
+    int sortOption = 0;
+
+    srand((unsigned int)time(NULL));
+
+    // Generate random double values between -100.0 and +100.0
+    for (int i = 0; i < SIZE; i++) {
+        *(arr + i) = ((double)rand() / RAND_MAX) * 200.0 - 100.0;
+    }
+
+    // 1. Print initial random array
+    printf("=== Initial Random Array ===\n");
+    PrintArray(arr, SIZE);
+
+    // 2. Select sorting option
+    while (1) {
+        printf("\nSelect sorting option (1: Ascending, 2: Descending): ");
+        if (scanf("%d", &sortOption) == 1 && (sortOption == 1 || sortOption == 2)) {
+            break;
+        }
+        printf("Invalid input. Please enter 1 or 2.\n");
+        while (getchar() != '\n');
+    }
+
+    // 3. Sort array
+    CalcSortArray(arr, SIZE, sortOption);
+
+    // 4. Print sorted array
+    if (sortOption == 1) {
+        printf("\n=== Ascending Sorted Array ===\n");
+    }
+    else {
+        printf("\n=== Descending Sorted Array ===\n");
+    }
+    PrintArray(arr, SIZE);
+
+    return 0;
+}
+
+// Sort array using bubble sort and pointer syntax
+// option: 1 = ascending, 2 = descending
+void CalcSortArray(double* arr, int size, int option) {
+    for (int i = 0; i < size - 1; i++) {
+        for (int j = 0; j < size - 1 - i; j++) {
+            int needSwap = 0;
+
+            if (option == 1) {
+                if (*(arr + j) > *(arr + j + 1)) {
+                    needSwap = 1;
+                }
+            }
+            else if (option == 2) {
+                if (*(arr + j) < *(arr + j + 1)) {
+                    needSwap = 1;
+                }
+            }
+
+            if (needSwap) {
+                double temp = *(arr + j);
+                *(arr + j) = *(arr + j + 1);
+                *(arr + j + 1) = temp;
+            }
+        }
+    }
+}
+
+// Print array elements using pointer syntax
+void PrintArray(const double* arr, int size) {
+    for (int i = 0; i < size; i++) {
+        printf("%7.2f ", *(arr + i));
+    }
+    printf("\n");
+}
